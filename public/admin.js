@@ -93,10 +93,10 @@ async function loadAll(){
   document.querySelector('#set-chat-title').value=currentSettings.chatTitle||'';
   document.querySelector('#set-chat-sub').value=currentSettings.chatSubtitle||'';
   document.querySelector('#set-chat-greet').value=currentSettings.chatGreeting||'';
-  document.querySelector('#seo-banner').value=currentSettings.bannerText||'';
-  document.querySelector('#seo-title').value=currentSettings.seoTitle||'';
-  document.querySelector('#seo-desc').value=currentSettings.seoDescription||'';
-  document.querySelector('#seo-keywords').value=currentSettings.seoKeywords||'';
+  document.querySelector('#seo-banner').value=currentSettings.bannerText||'CLARITY RESEARCH HUB — Research guidance · Data analysis · Academic communication';
+  document.querySelector('#seo-title').value=currentSettings.seoTitle||'Clarity Research Hub | Research Guidance, SPSS Data Analysis & Academic Editing';
+  document.querySelector('#seo-desc').value=currentSettings.seoDescription||'Get expert research guidance, SPSS, Stata, Python, EViews & R Studio data analysis, thesis editing, research proposal support, and presentation design.';
+  document.querySelector('#seo-keywords').value=currentSettings.seoKeywords||'research guidance, thesis support, dissertation help, SPSS data analysis, Stata analysis, Python data analysis, EViews analysis, R Studio analysis, academic editing, research proposal support';
   document.querySelector('#seo-ga').value=currentSettings.gaMeasurementId||'';
   updateSeoCounters();
  }
