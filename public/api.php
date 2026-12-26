@@ -416,6 +416,10 @@ if (str_starts_with($route, 'reviews/') && $method === 'DELETE') {
 if ($route === 'socials') {
     if ($method === 'GET') {
         $list = readJsonFile($socialsFile, $defaultSocials);
+        if (empty($list)) {
+            $list = $defaultSocials;
+            writeJsonFile($socialsFile, $list);
+        }
         sendJson(200, ['ok' => true, 'socials' => $list]);
     }
     if ($method === 'POST') {
