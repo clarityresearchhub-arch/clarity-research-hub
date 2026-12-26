@@ -27,6 +27,25 @@ fetch('/api/settings').then(r=>r.ok?r.json():null).then(data=>{
   const firstBubble=log.querySelector('.chat-bubble.assistant');
   if(firstBubble&&log.children.length===1)firstBubble.textContent=greetingText;
  }
+ if(s.bannerText&&previewBar){
+  previewBar.querySelectorAll('.preview-item').forEach(el=>{el.textContent=s.bannerText;});
+ }
+ const isHome=/^\/($|index\.html$)/i.test(location.pathname);
+ if(isHome){
+  if(s.seoTitle)document.title=s.seoTitle;
+  const desc=document.querySelector('meta[name="description"]');
+  if(desc&&s.seoDescription)desc.setAttribute('content',s.seoDescription);
+  const kw=document.querySelector('meta[name="keywords"]');
+  if(kw&&s.seoKeywords)kw.setAttribute('content',s.seoKeywords);
+ }
+ if(s.gaMeasurementId&&/^G-[A-Z0-9]+$/i.test(s.gaMeasurementId)&&!document.querySelector('#crh-ga')){
+  const sc=document.createElement('script');sc.id='crh-ga';sc.async=true;
+  sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(s.gaMeasurementId);
+  document.head.append(sc);
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js',new Date());gtag('config',s.gaMeasurementId);
+ }
 }).catch(()=>{});
 function openChat(){panel.hidden=false;launch.setAttribute('aria-expanded','true');input.focus()}
 function closeChat(){panel.hidden=true;launch.setAttribute('aria-expanded','false');launch.focus()}

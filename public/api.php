@@ -36,6 +36,11 @@ $defaultSettings = [
     'chatTitle' => 'Clarity Guide',
     'chatSubtitle' => 'Services & project support',
     'chatGreeting' => 'Hello! I can help you explore research guidance, data analysis, editing and presentations. What are you working on?',
+    'bannerText' => 'CLARITY RESEARCH HUB — Research guidance · Data analysis · Academic communication',
+    'seoTitle' => 'Clarity Research Hub | Research Guidance, SPSS Data Analysis & Academic Editing',
+    'seoDescription' => 'Get expert research guidance, SPSS, Stata, Python, EViews & R Studio data analysis, thesis editing, research proposal support, and presentation design.',
+    'seoKeywords' => 'research guidance, thesis support, dissertation help, SPSS data analysis, Stata analysis, Python data analysis, EViews analysis, R Studio analysis, academic editing, research proposal support',
+    'gaMeasurementId' => '',
 ];
 
 $defaultReviews = [
@@ -196,6 +201,11 @@ if ($route === 'settings') {
             'chatTitle' => cleanText($body['chatTitle'] ?? '', 60) ?: $current['chatTitle'],
             'chatSubtitle' => cleanText($body['chatSubtitle'] ?? '', 100) ?: $current['chatSubtitle'],
             'chatGreeting' => cleanText($body['chatGreeting'] ?? '', 400) ?: $current['chatGreeting'],
+            'bannerText' => cleanText($body['bannerText'] ?? '', 180) ?: ($current['bannerText'] ?? $defaultSettings['bannerText']),
+            'seoTitle' => cleanText($body['seoTitle'] ?? '', 120) ?: ($current['seoTitle'] ?? $defaultSettings['seoTitle']),
+            'seoDescription' => cleanText($body['seoDescription'] ?? '', 320) ?: ($current['seoDescription'] ?? $defaultSettings['seoDescription']),
+            'seoKeywords' => cleanText($body['seoKeywords'] ?? '', 400) ?: ($current['seoKeywords'] ?? $defaultSettings['seoKeywords']),
+            'gaMeasurementId' => array_key_exists('gaMeasurementId', $body) ? cleanText($body['gaMeasurementId'], 30) : ($current['gaMeasurementId'] ?? ''),
         ];
         writeJsonFile($settingsFile, $updated);
         sendJson(200, ['ok' => true, 'settings' => $updated]);
@@ -344,6 +354,9 @@ if (str_starts_with($route, 'inquiries/')) {
         $st = (string)($body['status'] ?? '');
         if (in_array($st, ['new', 'in-progress', 'completed', 'cancelled'], true)) {
             $list[$idx]['status'] = $st;
+        }
+        if (array_key_exists('note', $body)) {
+            $list[$idx]['note'] = cleanText($body['note'], 500);
         }
         writeJsonFile($inquiriesFile, $list);
         sendJson(200, ['ok' => true, 'inquiry' => $list[$idx]]);

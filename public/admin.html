@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin Dashboard | Clarity Research Hub</title>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=13">
 <link rel="icon" type="image/png" href="assets/clarity-research-hub-logo.png">
 <style>
 body{background:#f4f0ea}
@@ -21,7 +21,7 @@ body{background:#f4f0ea}
 .sidebar-brand small{display:block;font-size:10px;letter-spacing:2px;color:#e9c98d;font-weight:700;margin-bottom:4px}
 .sidebar-brand b{font-family:'Libre Caslon Display',Georgia,serif;font-size:22px;font-weight:400;color:#fff}
 .side-nav{display:grid;gap:6px}
-.side-nav button{width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:12px 14px;color:#d6c9df;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background .18s,color .18s}
+.side-nav button{width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:11px 14px;color:#d6c9df;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background .18s,color .18s}
 .side-nav button:hover{background:#351f47;color:#fff}
 .side-nav button.active{background:#ab7d36;color:#fff}
 .side-badge{background:rgba(255,255,255,.16);color:#fff;font-size:11px;padding:2px 8px;border-radius:12px}
@@ -33,12 +33,21 @@ body{background:#f4f0ea}
 .topbar h1{font-size:36px;margin:0}
 .mobile-toggle{display:none;background:#261433;color:#fff;border:0;border-radius:7px;padding:9px 14px;font-size:14px}
 .admin-panel[hidden]{display:none}
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
 .stat-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px}
 .stat-card small{display:block;font-size:10px;letter-spacing:1.6px;color:var(--gold);font-weight:700;margin-bottom:6px}
 .stat-card b{font-family:'Libre Caslon Display',Georgia,serif;font-size:32px;font-weight:400;color:var(--ink)}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
-.toolbar input{max-width:300px;margin:0;background:#fff}
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:26px}
+.chart-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.chart-box h3{margin-bottom:14px;font-size:18px}
+.bar-row{display:grid;gap:6px;margin-bottom:12px}
+.bar-row:last-child{margin-bottom:0}
+.bar-label{display:flex;justify-content:space-between;font-size:13px;color:var(--ink)}
+.bar-track{height:8px;background:#efe9f2;border-radius:10px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#351f47,#ab7d36);border-radius:10px;transition:width .35s ease}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}
+.toolbar-left{display:flex;gap:12px;flex-wrap:wrap;align-items:center;flex:1}
+.toolbar input{max-width:280px;margin:0;background:#fff}
 .filter-pills{display:flex;gap:8px;flex-wrap:wrap}
 .filter-pills button{background:#fff;border:1px solid #d7ccd9;border-radius:20px;padding:7px 14px;font-size:12px;color:var(--ink)}
 .filter-pills button.active{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -51,18 +60,25 @@ body{background:#f4f0ea}
 .status-in-progress{background:#fef3c7;color:#92400e}
 .status-completed{background:#dcfce7;color:#166534}
 .status-cancelled{background:#fee2e2;color:#991b1b}
+.note-row{display:flex;gap:8px;align-items:center;margin-top:4px}
+.note-row input{margin:0;padding:8px 12px;font-size:13px}
 .item-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:10px;border-top:1px solid var(--line)}
 .item-actions select{width:auto;margin:0;padding:8px 28px 8px 12px;font-size:13px}
-.btn-sm{padding:8px 14px;border-radius:5px;font-size:13px;font-weight:500;border:1px solid #d7ccd9;background:#fff;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.btn-sm{padding:8px 14px;border-radius:5px;font-size:13px;font-weight:500;border:1px solid #d7ccd9;background:#fff;color:var(--ink);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .btn-sm:hover{border-color:var(--ink)}
 .btn-wa{background:#176c43;border-color:#176c43;color:#fff}
 .btn-wa:hover{background:#125635;color:#fff}
 .btn-danger{color:#991b1b;border-color:#fecaca}
 .btn-danger:hover{background:#fef2f2;border-color:#ef4444}
 .admin-split{display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;align-items:start}
+.seo-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.seo-check{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.seo-check:last-child{border-bottom:0}
+.seo-ok{color:#166534;background:#dcfce7;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600}
+.char-count{font-size:11px;color:var(--muted);float:right;font-weight:400}
 .toast{position:fixed;right:24px;bottom:24px;background:#2b1838;color:#fff;padding:12px 20px;border-radius:8px;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.22);z-index:99;display:none}
 .toast.show{display:block}
-@media(max-width:1050px){.stats-row{grid-template-columns:repeat(2,1fr)}.admin-split{grid-template-columns:1fr}}
+@media(max-width:1050px){.stats-row{grid-template-columns:repeat(2,1fr)}.analytics-grid,.admin-split,.seo-grid{grid-template-columns:1fr}}
 @media(max-width:850px){
  .admin-shell{grid-template-columns:1fr}
  .sidebar{position:fixed;left:-290px;top:0;width:270px;transition:left .22s ease;box-shadow:12px 0 40px rgba(0,0,0,.35)}
@@ -80,7 +96,7 @@ body{background:#f4f0ea}
     <img src="assets/clarity-research-hub-full-logo.png" alt="Clarity Research Hub">
     <p class="eyebrow" style="margin-bottom:8px">SECURE ADMIN ACCESS</p>
     <h1>Control Panel</h1>
-    <p style="font-size:14px">Sign in to manage orders, services, reviews, and WhatsApp settings.</p>
+    <p style="font-size:14px">Sign in to manage orders, services, SEO, reviews, and WhatsApp settings.</p>
     <label>Admin Password
       <input type="password" id="login-password" required placeholder="Enter admin password" autocomplete="current-password">
     </label>
@@ -102,6 +118,7 @@ body{background:#f4f0ea}
       <button data-tab="services"><span>Manage Services</span><span class="side-badge" id="nav-badge-services">0</span></button>
       <button data-tab="reviews"><span>Client Reviews</span><span class="side-badge" id="nav-badge-reviews">0</span></button>
       <button data-tab="socials"><span>Social Media Links</span><span class="side-badge" id="nav-badge-socials">0</span></button>
+      <button data-tab="seo"><span>SEO &amp; Ranking</span></button>
       <button data-tab="settings"><span>WhatsApp &amp; Support</span></button>
       <button data-tab="security"><span>Security &amp; Password</span></button>
     </nav>
@@ -127,20 +144,33 @@ body{background:#f4f0ea}
         <div class="stat-card"><small>ACTIVE SERVICES</small><b id="stat-services">0</b></div>
         <div class="stat-card"><small>CLIENT REVIEWS</small><b id="stat-reviews">0</b></div>
       </div>
+      <div class="analytics-grid">
+        <div class="chart-box">
+          <h3>Orders by Status</h3>
+          <div id="status-breakdown"></div>
+        </div>
+        <div class="chart-box">
+          <h3>Top Requested Services</h3>
+          <div id="service-breakdown"></div>
+        </div>
+      </div>
       <h3 style="margin-bottom:14px">Recent Orders &amp; Inquiries</h3>
       <div class="admin-grid" id="recent-orders"></div>
     </section>
 
     <section class="admin-panel" id="tab-orders" hidden>
       <div class="toolbar">
-        <input type="search" id="order-search" placeholder="Search client, service, or ID...">
-        <div class="filter-pills">
-          <button class="active" data-status="all">All</button>
-          <button data-status="new">New</button>
-          <button data-status="in-progress">In Progress</button>
-          <button data-status="completed">Completed</button>
-          <button data-status="cancelled">Cancelled</button>
+        <div class="toolbar-left">
+          <input type="search" id="order-search" placeholder="Search client, service, or ID...">
+          <div class="filter-pills">
+            <button class="active" data-status="all">All</button>
+            <button data-status="new">New</button>
+            <button data-status="in-progress">In Progress</button>
+            <button data-status="completed">Completed</button>
+            <button data-status="cancelled">Cancelled</button>
+          </div>
         </div>
+        <button class="btn-sm" type="button" id="export-csv-btn">⬇ Export Orders CSV</button>
       </div>
       <div class="admin-grid" id="orders-list"></div>
     </section>
@@ -197,6 +227,47 @@ body{background:#f4f0ea}
           <button class="button" type="submit">Add Social Link</button>
         </form>
         <div class="admin-grid" id="socials-list"></div>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="tab-seo" hidden>
+      <div class="seo-grid">
+        <form id="seo-form">
+          <h3>Live SEO &amp; Ranking Settings</h3>
+          <p class="form-note">Control your homepage title, meta description, keywords, top marquee banner, and Google Analytics.</p>
+          <label>Top Announcement Banner Text
+            <input id="seo-banner" maxlength="180" placeholder="CLARITY RESEARCH HUB — Research guidance · Data analysis...">
+          </label>
+          <label>Homepage SEO Title <span class="char-count" id="cnt-title">0 / 70</span>
+            <input id="seo-title" maxlength="120" required>
+          </label>
+          <label>Meta Description <span class="char-count" id="cnt-desc">0 / 160</span>
+            <textarea id="seo-desc" rows="3" maxlength="320" required></textarea>
+          </label>
+          <label>Target SEO Keywords (comma-separated)
+            <textarea id="seo-keywords" rows="3" maxlength="400"></textarea>
+          </label>
+          <label>Google Analytics 4 Measurement ID (optional)
+            <input id="seo-ga" placeholder="G-XXXXXXXXXX">
+          </label>
+          <button class="button" type="submit">Save SEO Settings</button>
+        </form>
+
+        <div class="item-card">
+          <h3 style="margin-bottom:6px">SEO &amp; Ranking Health</h3>
+          <p style="font-size:13px;margin:0 0 8px">Technical SEO signals active on your site:</p>
+          <div class="seo-check"><span>XML Sitemap (sitemap.xml)</span><span class="seo-ok">Active</span></div>
+          <div class="seo-check"><span>Robots Rules (robots.txt)</span><span class="seo-ok">Active</span></div>
+          <div class="seo-check"><span>JSON-LD Schema (Service, Rating, FAQ)</span><span class="seo-ok">Active</span></div>
+          <div class="seo-check"><span>Open Graph &amp; Twitter Cards</span><span class="seo-ok">Active</span></div>
+          <div class="seo-check"><span>Canonical URLs</span><span class="seo-ok">Active</span></div>
+          <div class="seo-check"><span>GZIP &amp; Browser Caching</span><span class="seo-ok">Active</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <a class="btn-sm" href="sitemap.xml" target="_blank" rel="noopener noreferrer">View Sitemap ↗</a>
+            <a class="btn-sm" href="robots.txt" target="_blank" rel="noopener noreferrer">View robots.txt ↗</a>
+            <a class="btn-sm" href="https://search.google.com/test/rich-results?url=https%3A%2F%2Fclarityresearchub.com%2F" target="_blank" rel="noopener noreferrer">Rich Results Test ↗</a>
+          </div>
+        </div>
       </div>
     </section>
 

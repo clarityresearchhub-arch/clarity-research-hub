@@ -26,6 +26,7 @@ const tabTitles={
  services:'Manage Services',
  reviews:'Client Reviews',
  socials:'Social Media Links',
+ seo:'SEO & Ranking',
  settings:'WhatsApp & Support',
  security:'Security & Password'
 };
@@ -92,6 +93,12 @@ async function loadAll(){
   document.querySelector('#set-chat-title').value=currentSettings.chatTitle||'';
   document.querySelector('#set-chat-sub').value=currentSettings.chatSubtitle||'';
   document.querySelector('#set-chat-greet').value=currentSettings.chatGreeting||'';
+  document.querySelector('#seo-banner').value=currentSettings.bannerText||'';
+  document.querySelector('#seo-title').value=currentSettings.seoTitle||'';
+  document.querySelector('#seo-desc').value=currentSettings.seoDescription||'';
+  document.querySelector('#seo-keywords').value=currentSettings.seoKeywords||'';
+  document.querySelector('#seo-ga').value=currentSettings.gaMeasurementId||'';
+  updateSeoCounters();
  }
  if(inqRes&&Array.isArray(inqRes.inquiries)){
   allOrders=inqRes.inquiries;
@@ -99,6 +106,7 @@ async function loadAll(){
   document.querySelector('#stat-inquiries').textContent=allOrders.length;
   document.querySelector('#stat-new').textContent=newCount;
   document.querySelector('#nav-badge-orders').textContent=allOrders.length;
+  renderAnalytics(allOrders);
   renderOrders(allOrders,document.querySelector('#recent-orders'),true);
   applyOrderFilters();
  }
@@ -118,6 +126,35 @@ async function loadAll(){
  }
 }
 
+function renderAnalytics(orders){
+ const total=Math.max(1,orders.length);
+ const statuses=['new','in-progress','completed','cancelled'];
+ const statusBox=document.querySelector('#status-breakdown');
+ statusBox.replaceChildren();
+ statuses.forEach(st=>{
+  const count=orders.filter(o=>(o.status||'new')===st).length;
+  const pct=orders.length?Math.round((count/total)*100):0;
+  const row=document.createElement('div');row.className='bar-row';
+  row.innerHTML=`<div class="bar-label"><span>${st}</span><b>${count} (${pct}%)</b></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>`;
+  statusBox.append(row);
+ });
+
+ const serviceBox=document.querySelector('#service-breakdown');
+ serviceBox.replaceChildren();
+ if(!orders.length){
+  const p=document.createElement('p');p.style.fontSize='13px';p.textContent='Orders will appear here once students submit inquiries.';
+  serviceBox.append(p);return;
+ }
+ const counts={};
+ orders.forEach(o=>{const k=o.service||'Other';counts[k]=(counts[k]||0)+1;});
+ Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5).forEach(([name,count])=>{
+  const pct=Math.round((count/total)*100);
+  const row=document.createElement('div');row.className='bar-row';
+  row.innerHTML=`<div class="bar-label"><span>${escapeHtml(name)}</span><b>${count}</b></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>`;
+  serviceBox.append(row);
+ });
+}
+
 document.querySelector('#order-search').addEventListener('input',e=>{
  orderSearchText=e.target.value.toLowerCase();
  applyOrderFilters();
@@ -129,11 +166,25 @@ document.querySelectorAll('[data-status]').forEach(btn=>btn.addEventListener('cl
  applyOrderFilters();
 }));
 
+document.querySelector('#export-csv-btn').addEventListener('click',()=>{
+ if(!allOrders.length){toast('No orders to export');return;}
+ const cols=['id','status','name','email','service','deadline','details','note','createdAt'];
+ const esc=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+ const csv=[cols.join(','),...allOrders.map(o=>cols.map(c=>esc(o[c])).join(','))].join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='clarity-orders-'+new Date().toISOString().slice(0,10)+'.csv';
+ a.click();
+ URL.revokeObjectURL(a.href);
+ toast('Orders exported to CSV');
+});
+
 function applyOrderFilters(){
  const filtered=allOrders.filter(item=>{
   const st=item.status||'new';
   const matchesStatus=orderStatusFilter==='all'||st===orderStatusFilter;
-  const hay=(`${item.id} ${item.name} ${item.email} ${item.service} ${item.details}`).toLowerCase();
+  const hay=(`${item.id} ${item.name} ${item.email} ${item.service} ${item.details} ${item.note||''}`).toLowerCase();
   return matchesStatus&&hay.includes(orderSearchText);
  });
  renderOrders(filtered,document.querySelector('#orders-list'),false);
@@ -170,6 +221,26 @@ function renderOrders(list,container,compact){
   const details=document.createElement('p');
   details.style.margin='0';
   details.textContent=item.details;
+
+  const noteRow=document.createElement('div');
+  noteRow.className='note-row';
+  const noteInput=document.createElement('input');
+  noteInput.type='text';
+  noteInput.placeholder='Add private admin note (price quoted, progress)...';
+  noteInput.value=item.note||'';
+  const noteBtn=document.createElement('button');
+  noteBtn.type='button';
+  noteBtn.className='btn-sm';
+  noteBtn.textContent='Save Note';
+  noteBtn.addEventListener('click',async()=>{
+   const r=await fetch('/api/inquiries/'+encodeURIComponent(item.id),{
+    method:'PATCH',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({note:noteInput.value.trim()})
+   });
+   if(r.ok){toast('Note saved');loadAll();}
+  });
+  noteRow.append(noteInput,noteBtn);
 
   const actions=document.createElement('div');
   actions.className='item-actions';
@@ -223,7 +294,7 @@ function renderOrders(list,container,compact){
   });
 
   actions.append(delBtn);
-  card.append(top,meta,details,actions);
+  card.append(top,meta,details,noteRow,actions);
   container.append(card);
  });
 }
@@ -357,6 +428,29 @@ function renderSocials(list){
   container.append(card);
  });
 }
+
+function updateSeoCounters(){
+ const t=document.querySelector('#seo-title').value.length;
+ const d=document.querySelector('#seo-desc').value.length;
+ document.querySelector('#cnt-title').textContent=`${t} / 70 recommended`;
+ document.querySelector('#cnt-desc').textContent=`${d} / 160 recommended`;
+}
+document.querySelector('#seo-title').addEventListener('input',updateSeoCounters);
+document.querySelector('#seo-desc').addEventListener('input',updateSeoCounters);
+
+document.querySelector('#seo-form').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const payload={
+  bannerText:document.querySelector('#seo-banner').value.trim(),
+  seoTitle:document.querySelector('#seo-title').value.trim(),
+  seoDescription:document.querySelector('#seo-desc').value.trim(),
+  seoKeywords:document.querySelector('#seo-keywords').value.trim(),
+  gaMeasurementId:document.querySelector('#seo-ga').value.trim()
+ };
+ const r=await fetch('/api/settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ if(r.ok){toast('SEO & ranking settings saved');loadAll();}
+ else toast('Failed to save SEO settings');
+});
 
 document.querySelector('#social-form').addEventListener('submit',async e=>{
  e.preventDefault();

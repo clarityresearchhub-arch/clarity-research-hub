@@ -32,7 +32,12 @@ const defaultSettings={
  email:'zenithdataworks@gmail.com',
  chatTitle:'Clarity Guide',
  chatSubtitle:'Services & project support',
- chatGreeting:'Hello! I can help you explore research guidance, data analysis, editing and presentations. What are you working on?'
+ chatGreeting:'Hello! I can help you explore research guidance, data analysis, editing and presentations. What are you working on?',
+ bannerText:'CLARITY RESEARCH HUB — Research guidance · Data analysis · Academic communication',
+ seoTitle:'Clarity Research Hub | Research Guidance, SPSS Data Analysis & Academic Editing',
+ seoDescription:'Get expert research guidance, SPSS, Stata, Python, EViews & R Studio data analysis, thesis editing, research proposal support, and presentation design.',
+ seoKeywords:'research guidance, thesis support, dissertation help, SPSS data analysis, Stata analysis, Python data analysis, EViews analysis, R Studio analysis, academic editing, research proposal support',
+ gaMeasurementId:''
 };
 
 const defaultReviews=[
@@ -226,7 +231,12 @@ http.createServer(async(req,res)=>{
      email:cleanText(body.email,160)||current.email||defaultSettings.email,
      chatTitle:cleanText(body.chatTitle,60)||current.chatTitle||defaultSettings.chatTitle,
      chatSubtitle:cleanText(body.chatSubtitle,100)||current.chatSubtitle||defaultSettings.chatSubtitle,
-     chatGreeting:cleanText(body.chatGreeting,400)||current.chatGreeting||defaultSettings.chatGreeting
+     chatGreeting:cleanText(body.chatGreeting,400)||current.chatGreeting||defaultSettings.chatGreeting,
+     bannerText:cleanText(body.bannerText,180)||current.bannerText||defaultSettings.bannerText,
+     seoTitle:cleanText(body.seoTitle,120)||current.seoTitle||defaultSettings.seoTitle,
+     seoDescription:cleanText(body.seoDescription,320)||current.seoDescription||defaultSettings.seoDescription,
+     seoKeywords:cleanText(body.seoKeywords,400)||current.seoKeywords||defaultSettings.seoKeywords,
+     gaMeasurementId:typeof body.gaMeasurementId==='string'?cleanText(body.gaMeasurementId,30):(current.gaMeasurementId||'')
     };
     await writeJson(settingsFile,updated);
     return sendJson(res,200,{ok:true,settings:updated});
