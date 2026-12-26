@@ -1,0 +1,1 @@
+Orbit fix: ring and satellite now use the same SVG path. Ring/ball sit behind the book. Chart moved aside to keep cover text visible. Pause/play and reduced-motion support retained. Replace the previous project folder with this updated copy, restart npm start, then hard refresh with Ctrl+F5. Frontend demo limitations in README still apply.
