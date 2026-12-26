@@ -1,6 +1,13 @@
 Options -Indexes
 RewriteEngine On
 
+# Force non-www and HTTPS canonical domain
+RewriteCond %{HTTP_HOST} ^www\.clarityresearchub\.com$ [NC]
+RewriteRule ^(.*)$ https://clarityresearchub.com/$1 [R=301,L]
+
+# Custom 404 page
+ErrorDocument 404 /404.html
+
 # Block direct access to private data folder and hidden files
 RewriteRule ^_data/ - [F,L]
 RewriteRule ^\. - [F,L]

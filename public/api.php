@@ -208,6 +208,17 @@ if ($route === 'settings') {
             'gaMeasurementId' => array_key_exists('gaMeasurementId', $body) ? cleanText($body['gaMeasurementId'], 30) : ($current['gaMeasurementId'] ?? ''),
         ];
         writeJsonFile($settingsFile, $updated);
+        $indexFile = __DIR__ . '/index.html';
+        if (is_file($indexFile)) {
+            $html = @file_get_contents($indexFile);
+            if (is_string($html) && $html !== '') {
+                $safeTitle = htmlspecialchars($updated['seoTitle'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $safeDesc = htmlspecialchars($updated['seoDescription'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $html = preg_replace('/<title>.*?<\/title>/is', '<title>' . $safeTitle . '</title>', $html, 1);
+                $html = preg_replace('/<meta name="description" content="[^"]*">/i', '<meta name="description" content="' . $safeDesc . '">', $html, 1);
+                @file_put_contents($indexFile, $html);
+            }
+        }
         sendJson(200, ['ok' => true, 'settings' => $updated]);
     }
     sendJson(405, ['ok' => false, 'error' => 'Method not allowed']);

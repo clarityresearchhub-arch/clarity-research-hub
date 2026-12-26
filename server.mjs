@@ -239,6 +239,14 @@ http.createServer(async(req,res)=>{
      gaMeasurementId:typeof body.gaMeasurementId==='string'?cleanText(body.gaMeasurementId,30):(current.gaMeasurementId||'')
     };
     await writeJson(settingsFile,updated);
+    try{
+     const indexPath=path.join(root,'index.html');
+     let html=await readFile(indexPath,'utf8');
+     const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+     html=html.replace(/<title>.*?<\/title>/is,`<title>${esc(updated.seoTitle)}</title>`);
+     html=html.replace(/<meta name="description" content="[^"]*">/i,`<meta name="description" content="${esc(updated.seoDescription)}">`);
+     await writeFile(indexPath,html,'utf8');
+    }catch{}
     return sendJson(res,200,{ok:true,settings:updated});
    }
    return sendJson(res,405,{ok:false,error:'Method not allowed'});
@@ -465,7 +473,8 @@ http.createServer(async(req,res)=>{
    return res.end('Method not allowed');
   }
 
-  const file=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));
+  const targetPath=pathname.endsWith('/')?pathname+'index.html':pathname;
+  const file=path.resolve(root,'.'+targetPath);
   if(!file.startsWith(root+path.sep)){
    res.writeHead(403);
    return res.end('Forbidden');
